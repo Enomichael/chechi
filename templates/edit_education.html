@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if item else 'Add' }} Education{% endblock %}
+{% block body %}
+<div class="form-page">
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to dashboard</a>
+  <div class="form-card">
+    <h1>{{ 'Edit' if item else 'Add' }} Education</h1>
+    <form method="POST">
+      <div class="field">
+        <label>Degree / Program</label>
+        <input type="text" name="degree" value="{{ item.degree if item else '' }}" placeholder="e.g. B.Sc. Mass Communication" required>
+      </div>
+      <div class="field">
+        <label>Institution</label>
+        <input type="text" name="institution" value="{{ item.institution if item else '' }}" placeholder="e.g. Anchor University" required>
+      </div>
+      <div class="field">
+        <label>Period</label>
+        <input type="text" name="period" value="{{ item.period if item else '' }}" placeholder="e.g. 2022 — Present">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ item.description if item else '' }}</textarea>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-solid">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

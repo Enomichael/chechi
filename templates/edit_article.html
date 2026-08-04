@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if item else 'Add' }} Article{% endblock %}
+{% block body %}
+<div class="form-page" style="max-width:600px;">
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to dashboard</a>
+  <div class="form-card">
+    <h1>{{ 'Edit' if item else 'Add' }} Article</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="field">
+        <label>Excerpt / summary</label>
+        <textarea name="excerpt" rows="3">{{ item.excerpt if item else '' }}</textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Date</label>
+          <input type="text" name="date" value="{{ item.date if item else '' }}" placeholder="e.g. March 2026">
+        </div>
+        <div class="field">
+          <label>External link (optional)</label>
+          <input type="text" name="link" value="{{ item.link if item else '' }}" placeholder="https://...">
+        </div>
+      </div>
+      <div class="field">
+        <label>Or upload the article as a file</label>
+        {% if item and item.file_original_name %}
+          <div class="current-file">📄 Current file: {{ item.file_original_name }} — upload a new one to replace it.</div>
+        {% endif %}
+        <input type="file" name="article_file">
+        <div class="field-hint">PDF, Word, image, etc. If both a file and a link are set, the file takes priority on the public page.</div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-solid">Save article</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

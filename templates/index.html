@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} — Portfolio{% endblock %}
+{% block body %}
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand"><span class="bloom">❀</span> {{ profile.name }}</a>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#articles">Articles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      {% if session.admin_logged_in %}
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-solid">Edit Portfolio</a>
+      {% else %}
+        <a href="{{ url_for('admin_login') }}" class="btn btn-sm">Staff Access</a>
+      {% endif %}
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> {{ profile.badge }}</span>
+      <h1>{{ profile.name }}</h1>
+      <div class="hero-tagline">{{ profile.tagline }}</div>
+      <p class="hero-bio">{{ profile.bio }}</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-solid">View Projects</a>
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-frame">
+      <span class="ribbon">On record</span>
+      {% if profile.photo_filename %}
+        <img class="hero-photo" src="{{ url_for('static', filename='uploads/photos/' + profile.photo_filename) }}" alt="{{ profile.name }}">
+      {% else %}
+        <div class="hero-photo" style="display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--rose);">❀</div>
+      {% endif %}
+      <div class="meta-row">
+        <span>{{ profile.location }}</span>
+        <span>{{ profile.status }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bloom-divider"><div class="stem"></div>
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c1.5 2 1.5 5 0 7-1.5-2-1.5-5 0-7Z" fill="#E08CA6"/><path d="M12 15c1.5 2 1.5 5 0 7-1.5-2-1.5-5 0-7Z" fill="#E08CA6"/><path d="M2 12c2-1.5 5-1.5 7 0-2 1.5-5 1.5-7 0Z" fill="#E08CA6"/><path d="M15 12c2-1.5 5-1.5 7 0-2 1.5-5 1.5-7 0Z" fill="#E08CA6"/><circle cx="12" cy="12" r="2.4" fill="#C9A26B"/></svg>
+<div class="stem"></div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">a little about her</span><h2>About</h2></div>
+    <p class="about-body">{{ about.body }}</p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">learning</span><h2>Education</h2></div>
+    <div class="timeline">
+      {% for item in education %}
+        <div class="tl-item">
+          <div class="period">{{ item.period }}</div>
+          <h3>{{ item.degree }}</h3>
+          <div class="org">{{ item.institution }}</div>
+          <p>{{ item.description }}</p>
+        </div>
+      {% else %}
+        <div class="empty">Nothing added yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">growing</span><h2>Experience</h2></div>
+    <div class="timeline">
+      {% for item in experience %}
+        <div class="tl-item">
+          <div class="period">{{ item.period }}</div>
+          <h3>{{ item.role }}</h3>
+          <div class="org">{{ item.org }}</div>
+          <p>{{ item.description }}</p>
+        </div>
+      {% else %}
+        <div class="empty">Nothing added yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">building</span><h2>Projects</h2></div>
+    <p class="sec-sub">Each project below includes the actual file — open or download to view.</p>
+    <div class="grid-projects">
+      {% for proj in projects %}
+        <div class="card">
+          {% if proj.cover_filename %}
+            <img class="card-img" src="{{ url_for('static', filename='uploads/projects/' + proj.cover_filename) }}" alt="{{ proj.title }}">
+          {% else %}
+            <div class="card-img placeholder">❀</div>
+          {% endif %}
+          <div class="card-body">
+            <h3>{{ proj.title }}</h3>
+            <p>{{ proj.description }}</p>
+            {% if proj.tags %}
+              <div class="tag-row">
+                {% for t in proj.tags.split(',') %}
+                  {% if t.strip() %}<span class="tag">{{ t.strip() }}</span>{% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if proj.file_filename %}
+              <a class="file-pill" href="{{ url_for('download_project', project_id=proj.id) }}" target="_blank" rel="noopener">📄 {{ proj.file_original_name }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <div class="empty">No projects added yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">writing</span><h2>Articles</h2></div>
+    <div class="art-list">
+      {% for art in articles %}
+        <div class="art-item">
+          <div class="art-main">
+            <h3>{{ art.title }}</h3>
+            <p>{{ art.excerpt }}</p>
+            {% if art.file_filename %}
+              <a class="file-pill" href="{{ url_for('download_article', article_id=art.id) }}" target="_blank" rel="noopener">📄 {{ art.file_original_name }}</a>
+            {% elif art.link %}
+              <a class="file-pill" href="{{ art.link }}" target="_blank" rel="noopener">↗ Read article</a>
+            {% endif %}
+          </div>
+          <div class="art-date">{{ art.date }}</div>
+        </div>
+      {% else %}
+        <div class="empty">No articles added yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Let's work together <span class="accent-script">— Janet</span></h3>
+        <p>{{ profile.bio.split('.')[0] }}.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:{{ profile.email }}">✉ {{ profile.email }}</a>
+        {% if profile.phone %}<a href="tel:{{ profile.phone }}">☎ {{ profile.phone }}</a>{% endif %}
+        {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener">↗ LinkedIn</a>{% endif %}
+        {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener">↗ GitHub</a>{% endif %}
+        {% if profile.twitter %}<a href="{{ profile.twitter }}" target="_blank" rel="noopener">↗ Twitter / X</a>{% endif %}
+        {% if profile.instagram %}<a href="{{ profile.instagram }}" target="_blank" rel="noopener">↗ Instagram</a>{% endif %}
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {{ profile.name }}</span>
+      <span>Made with care.</span>
+    </div>
+  </div>
+</footer>
+
+{% if not session.admin_logged_in %}
+  <a href="{{ url_for('admin_login') }}" class="staff-fab" title="Staff access">🔒</a>
+{% endif %}
+
+{% endblock %}

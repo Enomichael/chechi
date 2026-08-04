@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Staff Login{% endblock %}
+{% block body %}
+<div class="form-page">
+  <div class="form-card">
+    <h1>❀ Staff Access</h1>
+    <p class="form-sub">Log in to add or edit portfolio content.</p>
+    <form method="POST">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" required autofocus>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <div class="form-actions" style="justify-content:stretch;">
+        <button type="submit" class="btn btn-solid" style="width:100%;">Log in</button>
+      </div>
+    </form>
+    <p class="field-hint" style="text-align:center; margin-top:16px;">Default login: <strong>admin</strong> / <strong>janet2026</strong> — change the password from the dashboard after logging in.</p>
+    <p style="text-align:center; margin-top:14px;"><a href="{{ url_for('index') }}" class="back-link">← Back to portfolio</a></p>
+  </div>
+</div>
+{% endblock %}

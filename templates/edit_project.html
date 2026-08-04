@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if item else 'Add' }} Project{% endblock %}
+{% block body %}
+<div class="form-page" style="max-width:600px;">
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to dashboard</a>
+  <div class="form-card">
+    <h1>{{ 'Edit' if item else 'Add' }} Project</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ item.description if item else '' }}</textarea>
+      </div>
+      <div class="field">
+        <label>Tags (comma separated)</label>
+        <input type="text" name="tags" value="{{ item.tags if item else '' }}" placeholder="e.g. Python, Flask, SQLite">
+      </div>
+      <div class="field">
+        <label>Cover image (optional)</label>
+        {% if item and item.cover_filename %}
+          <div class="current-file">❀ A cover image is already set — upload a new one to replace it.</div>
+        {% endif %}
+        <input type="file" name="cover_file" accept="image/*">
+        <div class="field-hint">This shows on the project card. JPG, PNG, GIF or WEBP.</div>
+      </div>
+      <div class="field">
+        <label>Project file{{ '' if item else ' (required)' }}</label>
+        {% if item and item.file_original_name %}
+          <div class="current-file">📄 Current file: {{ item.file_original_name }} — upload a new one to replace it.</div>
+        {% endif %}
+        <input type="file" name="project_file" {{ 'required' if not item else '' }}>
+        <div class="field-hint">Upload the actual project — PDF, Word, PowerPoint, Excel, ZIP, image or video. This is what viewers will open.</div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-solid">Save project</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

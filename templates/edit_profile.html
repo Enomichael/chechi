@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block body %}
+<div class="form-page" style="max-width:600px;">
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to dashboard</a>
+  <div class="form-card">
+    <h1>Edit Profile & Hero</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" name="name" value="{{ profile.name }}" required>
+      </div>
+      <div class="field">
+        <label>Status badge</label>
+        <input type="text" name="badge" value="{{ profile.badge }}" placeholder="e.g. Open to IT Internships">
+      </div>
+      <div class="field">
+        <label>Tagline</label>
+        <input type="text" name="tagline" value="{{ profile.tagline }}">
+      </div>
+      <div class="field">
+        <label>Bio</label>
+        <textarea name="bio" rows="4">{{ profile.bio }}</textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Location</label>
+          <input type="text" name="location" value="{{ profile.location }}">
+        </div>
+        <div class="field">
+          <label>Status line</label>
+          <input type="text" name="status" value="{{ profile.status }}">
+        </div>
+      </div>
+      <div class="field">
+        <label>Profile photo</label>
+        {% if profile.photo_filename %}
+          <div class="current-file">❀ Current photo is set — upload a new one to replace it.</div>
+        {% endif %}
+        <input type="file" name="photo_file" accept="image/*">
+        <div class="field-hint">JPG, PNG, GIF or WEBP.</div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" value="{{ profile.email }}">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input type="text" name="phone" value="{{ profile.phone }}">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>LinkedIn URL</label>
+          <input type="text" name="linkedin" value="{{ profile.linkedin }}">
+        </div>
+        <div class="field">
+          <label>GitHub URL</label>
+          <input type="text" name="github" value="{{ profile.github }}">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Twitter / X URL</label>
+          <input type="text" name="twitter" value="{{ profile.twitter }}">
+        </div>
+        <div class="field">
+          <label>Instagram URL</label>
+          <input type="text" name="instagram" value="{{ profile.instagram }}">
+        </div>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-solid">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

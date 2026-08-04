@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Edit Portfolio{% endblock %}
+{% block body %}
+
+<div class="admin-bar">
+  <span>❀ Edit mode — logged in as {{ session.admin_username }}</span>
+  <span>
+    <a href="{{ url_for('index') }}">View public site</a> ·
+    <a href="{{ url_for('change_password') }}">Change password</a> ·
+    <a href="{{ url_for('admin_logout') }}">Log out</a>
+  </span>
+</div>
+
+<div class="dash-wrap">
+  <div class="dash-head">
+    <h1>Edit Portfolio</h1>
+  </div>
+
+  <div class="viewer-link-box">
+    <strong>Sharing with your supervisor?</strong> Send them the public link to this site (this same address, without <code>/admin</code>). Anyone with the link can view — only you can edit.
+  </div>
+
+  <!-- Profile -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>Profile & hero</h2>
+      <a href="{{ url_for('edit_profile') }}" class="btn btn-sm">✎ Edit profile</a>
+    </div>
+    <div class="dash-row">
+      <div>
+        <div class="dash-row-title">{{ profile.name }}</div>
+        <div class="dash-row-sub">{{ profile.tagline }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>About</h2>
+      <a href="{{ url_for('edit_about') }}" class="btn btn-sm">✎ Edit about</a>
+    </div>
+    <div class="dash-row-sub">{{ about.body[:160] }}{% if about.body|length > 160 %}…{% endif %}</div>
+  </div>
+
+  <!-- Education -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>Education</h2>
+      <a href="{{ url_for('edit_education') }}" class="btn btn-sm btn-gold">+ Add education</a>
+    </div>
+    {% for item in education %}
+      <div class="dash-row">
+        <div>
+          <div class="dash-row-title">{{ item.degree }}</div>
+          <div class="dash-row-sub">{{ item.institution }} · {{ item.period }}</div>
+        </div>
+        <div class="dash-row-actions">
+          <a href="{{ url_for('edit_education', item_id=item.id) }}" class="btn btn-sm">Edit</a>
+          <form method="POST" action="{{ url_for('delete_education', item_id=item.id) }}" onsubmit="return confirm('Delete this education entry?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="dash-row-sub">Nothing added yet.</div>
+    {% endfor %}
+  </div>
+
+  <!-- Experience -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>Experience</h2>
+      <a href="{{ url_for('edit_experience') }}" class="btn btn-sm btn-gold">+ Add experience</a>
+    </div>
+    {% for item in experience %}
+      <div class="dash-row">
+        <div>
+          <div class="dash-row-title">{{ item.role }}</div>
+          <div class="dash-row-sub">{{ item.org }} · {{ item.period }}</div>
+        </div>
+        <div class="dash-row-actions">
+          <a href="{{ url_for('edit_experience', item_id=item.id) }}" class="btn btn-sm">Edit</a>
+          <form method="POST" action="{{ url_for('delete_experience', item_id=item.id) }}" onsubmit="return confirm('Delete this experience entry?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="dash-row-sub">Nothing added yet.</div>
+    {% endfor %}
+  </div>
+
+  <!-- Projects -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>Projects</h2>
+      <a href="{{ url_for('edit_project') }}" class="btn btn-sm btn-gold">+ Add project</a>
+    </div>
+    {% for proj in projects %}
+      <div class="dash-row">
+        <div>
+          <div class="dash-row-title">{{ proj.title }}</div>
+          <div class="dash-row-sub">
+            {% if proj.file_original_name %}File: {{ proj.file_original_name }}{% else %}No file uploaded{% endif %}
+          </div>
+        </div>
+        <div class="dash-row-actions">
+          <a href="{{ url_for('edit_project', item_id=proj.id) }}" class="btn btn-sm">Edit</a>
+          <form method="POST" action="{{ url_for('delete_project', item_id=proj.id) }}" onsubmit="return confirm('Delete this project?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="dash-row-sub">No projects added yet.</div>
+    {% endfor %}
+  </div>
+
+  <!-- Articles -->
+  <div class="dash-section">
+    <div class="dash-section-head">
+      <h2>Articles</h2>
+      <a href="{{ url_for('edit_article') }}" class="btn btn-sm btn-gold">+ Add article</a>
+    </div>
+    {% for art in articles %}
+      <div class="dash-row">
+        <div>
+          <div class="dash-row-title">{{ art.title }}</div>
+          <div class="dash-row-sub">{{ art.date }}</div>
+        </div>
+        <div class="dash-row-actions">
+          <a href="{{ url_for('edit_article', item_id=art.id) }}" class="btn btn-sm">Edit</a>
+          <form method="POST" action="{{ url_for('delete_article', item_id=art.id) }}" onsubmit="return confirm('Delete this article?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="dash-row-sub">No articles added yet.</div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

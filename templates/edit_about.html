@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit About{% endblock %}
+{% block body %}
+<div class="form-page">
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to dashboard</a>
+  <div class="form-card">
+    <h1>Edit About</h1>
+    <form method="POST">
+      <div class="field">
+        <label>About text</label>
+        <textarea name="body" rows="8">{{ about.body }}</textarea>
+      </div>
+      <div class="form-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Cancel</a>
+        <button type="submit" class="btn btn-solid">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
